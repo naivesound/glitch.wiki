@@ -69,3 +69,74 @@ Now if you open Glitch - you may use your samples as `cat(0)` to play howl.wav, 
 n = seq(120, 0, 4, 7)
 cat(0, 1, n)
 ```
+# Effects
+
+## Envelope
+
+### env(signal, breakpoints...)
+
+Modulates the amplitude of a signal by the given breakpoints. Each breakpoint should be a pair. The first part of a pair is time since the last breakpoint, the second is a multiplier for the signal.
+
+For example, `env(signal, (0.01, 1), (0.2, 0.3), (0.3, 0.1), (1, 0))` adds ADSR envelope with attach of 0.01s, decay of 0.2s where the signal drops till 30% of its maximum level, 0.3s after that it fades until 10% of its maximum value and completely fades away 1 second later.
+
+If you omit the first part of the pair - it's considered to be 0.1s.
+
+## Filters
+
+### lpf(signal, freq, q), hpf(signal, freq, q), bpf(signal, freq, q), bsf(signal, freq, q)
+
+Apply a bi-quad filter to the given signal. Freq is a cutoff frequency and q is a filter's Q factor (often in the range [0..10]).
+
+`lpf` is a low-pass filter, `hpf` is a high-pass filter, `bpf` is a band-pass filter and `bsf` is a band-stop filter (aka Notch filter).
+
+## Delay
+
+### delay(signal, time, level, feedback)
+
+A simple delay line with optional feedback. Level and feedback should be in the range [0..1]. Time is given in seconds.  With little or no feedback the delay will sound like a slap-back echo. Use multiple delays and, optionally, modulate the time parameter to achieve chorus or reverberation effect.
+
+# Sequencers
+
+## seq(tempo, values...)
+
+Returns values in a loop moving from one value to another at the given tempo. Tempo is a number of beats per minute, for example seq(120, 1, 2, 3) returns a sequencer of [1, 2, 3, 1, 2, 3, 1, 2...] and the values are advanced twice a second.
+
+Seq() latches the value at the beginning of the beat, so `seq(120, r())` returns random values that change twice a second.
+
+Values can be pairs of numbers or tuples. If a value is a pair - the first part is a relative duration of the value. For example, `seq(120, (0.5, C4), (1.5, G4))` returns a sequence of `C4-G4-----C4-G4----` (dashes show how time increases, so you could see that "G4" lasts 3 times longer than "C4").
+
+If a value is a tuple - the returned returned value slides between the given break points. For example `seq(120, (1, C4, G4))` returns a slide from C4 to G4 twice a second.
+
+## loop(tempo, values...)
+
+Loop behaves similarly to seq(), except for it doesn't latch the values and evalute them on every call. Loop is often slower than seq(), but allows to have nested sequences as values.
+
+## a(index, values...)
+
+A building block for custom sequencers. Returns a value by its index. Value is evaluated every time it's returned. For example, `a(0, 1, 2, 3)` returns `1`, `a(2, A4, B4, C4)` return `C4` and `a(10, 1, 2, 3)` returns `2`, because of the index overflow.
+
+# Utils
+
+### s(phase)
+
+Returns sine wave amplitude at the given phase [0..1]. The resulting value is in the range [-1..1].
+
+### l(x)
+
+Returns log2(x).
+
+### r(max)
+
+Returns a random value in the range [0..max].
+
+### hz(note)
+
+Returns note frequency. Works with microtones, too. We assume that zero note is A4.
+
+### scale(index, mode)
+
+Returns note from the given scale at the given index.
+
+### mix(signals...)
+
+Returns a mix of signals, normalizes the output signal and cuts off if needed.
