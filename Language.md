@@ -47,3 +47,17 @@ y = x && 5
 # If x is NaN then assign zero to z, otherwise assign x to z
 z = x || 0
 ```
+
+Assignment returns the assigned value so it can be propagated:
+
+```
+# Both x and y are set to "5"
+x = y = 5
+```
+
+If multiple expressions are put in the parenthesis - the result of the last one becomes the result of the group.
+
+```
+# x becomes 42
+x = (a=6, b=7, a*b)
+```
