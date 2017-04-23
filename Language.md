@@ -12,3 +12,19 @@ Grouping: `(` `)` `,` (separates expressions or function arguments)
 Conditional: `&&` `||` ([short-circuit operators][shortcircuit])
 
 Assignment: `=` (left side must be a variable)
+
+Numbers in Glitch use dot as a radix (not comma).
+
+Comma is used to separate multiple parts of a formula, or to separate function arguments:
+
+```
+freq = 440, pwm = 0.2, sqr(freq, pwm)
+```
+
+Comma is optional at the end of line:
+
+```
+freq = 440
+pwm = 0.2
+sqr(freq, pwm)
+```
