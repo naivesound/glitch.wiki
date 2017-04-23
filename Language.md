@@ -9,7 +9,7 @@ Compare: `==` `!=` `<` `<=` `>` `>=` (return 1 or 0)
 
 Grouping: `(` `)` `,` (separates expressions or function arguments)
 
-Conditional: `&&` `||` ([short-circuit operators][shortcircuit])
+Conditional: `&&` `||` (short-circuit operators)
 
 Assignment: `=` (left side must be a variable)
 
@@ -35,4 +35,15 @@ Comma is optional at the end of line:
 freq = 440
 pwm = 0.2
 sqr(freq, pwm)
+```
+
+Some functions return NaN (not-a-number) value. Use short-circuit operators to check of NaN or to elimitate NaN:
+
+```
+# Assign NaN to x
+x = seq()
+# If x is not NaN then assign "5" to y, otherwise assign NaN to y
+y = x && 5
+# If x is NaN then assign zero to z, otherwise assign x to z
+z = x || 0
 ```
