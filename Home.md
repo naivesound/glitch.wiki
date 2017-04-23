@@ -6,6 +6,6 @@ To keep things simple, everything in Glitch is a number. Numbers are passed into
 
 Arithmetic proved to be an intuitive way of building modular synthesizers. Add `1` to a note - and it becomes one semitone higher, multiply the instrument by `2` - and it becomes two times louder.
 
-* [[Glitch language descriptions|Language]]
+* [[Glitch language description|Language]]
 * [[List of Glitch standard functions|Functions]]
 * [[List of Glitch standard variables|Variables]]
