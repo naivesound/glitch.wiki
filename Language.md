@@ -13,7 +13,15 @@ Conditional: `&&` `||` ([short-circuit operators][shortcircuit])
 
 Assignment: `=` (left side must be a variable)
 
-Numbers in Glitch use dot as a radix (not comma).
+Numbers in Glitch use dot as a radix (not comma). All numbers are floating-point, single precision.
+
+To convert floating-point number to a integer use bitwise operators, for example:
+
+```
+x = 3.14
+y = x|0
+# now y == 3
+```
 
 Comma is used to separate multiple parts of a formula, or to separate function arguments:
 
