@@ -79,13 +79,13 @@ cat(0, 1, n)
 
 ## Envelope
 
-### env(signal, breakpoints...)
+### env(signal, attack, release, bend_attack, bend_release)
 
-Modulates the amplitude of a signal by the given breakpoints. Each breakpoint should be a pair. The first part of a pair is time since the last breakpoint, the second is a multiplier for the signal.
+Modulates the amplitude of a signal with the given attack and release time. By default, attack time is 0.01 and release time is 10x of the attack time.
 
-For example, `env(signal, (0.01, 1), (0.2, 0.3), (0.3, 0.1), (1, 0))` adds ADSR envelope with attach of 0.01s, decay of 0.2s where the signal drops till 30% of its maximum level, 0.3s after that it fades until 10% of its maximum value and completely fades away 1 second later.
+Default envelope is linear, however one may specify custom "bend" of the envelope curve. Bend should be in the range [0..1], where `0.5` means linear. The value of bend shows what would be the value of the envelope when 50% of the slope is done. For example `env(z, 0.01, 0.2, 0.3, 0.3)` means logarithmic attack and exponential decay. If only one bend value is specified - it's applied to both, attack and decay parts.
 
-If you omit the first part of the pair - it's considered to be 0.1s.
+Envelope is reset as soon as the signal gets a NaN value. Attack and release parameters are "latched" at the beginning of the envelope and are evaluated only once per envelope.
 
 ## Filters
 
