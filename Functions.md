@@ -2,6 +2,14 @@
 
 ## Oscillators
 
+Oscillators take frequency as an input and return an auto-advancing wave form as an output.
+
+Oscillators should start with a zero amplitude on their first call. One exception is `sqr()` oscillator, which simply never returns zero amplitude.
+Oscillators should propagate NaN values, but should not reset their current phase, that's how the NaN signal can be used to reset the envelopers, but doesn't interrupt the smoothness of the wave signal.
+
+Oscillators may take a negative frequency, in this case they should mirror the signal vertically.
+Oscillators should ignore zero frequency value and return 0 as an output.
+
 ### sin(freq)
 
 Sine oscillator. Plays a sine wave with the given frequency.
