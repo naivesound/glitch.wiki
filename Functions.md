@@ -32,7 +32,6 @@ Square wave oscillator with controlled pulse width (duty cycle). The amplitude a
 
 FM-synthesizer with 3 operators, v1..v3 is operator strength, m1..m3 is operator multiplier.
 Operators 1 and 2 are connected in parallel, operator 3 is sequential to operator 1.
-Oscillator phases are reset when frequency is NaN.
 
 ### pluck(freq, decay=0.5, fill=r())
 
@@ -61,7 +60,6 @@ Roland TR808 samples. Drum is a number in the range [0..8]. There are helpful va
 `pitch` adjusts the playback speed of a given sample, allowing to alter the drum note.
 
 ### user_sample(index, volume, pitch)
-
 
 Create a directory called "samples" inside the working directory of Glitch. Omit it if you already have one.
 Then create a subdirectory for each sampled instrument.
@@ -96,6 +94,8 @@ If you omit the first part of the pair - it's considered to be 0.1s.
 Apply a bi-quad filter to the given signal. Freq is a cutoff frequency and q is a filter's Q factor (often in the range [0..10]).
 
 `lpf` is a low-pass filter, `hpf` is a high-pass filter, `bpf` is a band-pass filter and `bsf` is a band-stop filter (aka Notch filter).
+
+Filters are reset when the input signal or any of the other parameters is NaN.
 
 ## Delay
 
